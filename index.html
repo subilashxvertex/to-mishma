@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only For You 🤍</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg, #fdf6ec, #f8e8dc, #f6efe7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Card */
+.card{
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(15px);
+  padding:50px 40px;
+  border-radius:30px;
+  width:380px;
+  text-align:center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  position:relative;
+}
+
+/* Image Slot */
+.image-slot{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  border:3px solid #e8cfc1;
+  overflow:hidden;
+  margin:0 auto 20px auto;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.image-slot img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Text */
+h1{
+  font-size:22px;
+  color:#7a5c58;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:14px;
+  color:#8c6f6b;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+/* Buttons */
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  margin:8px;
+  transition:0.3s;
+}
+
+#yesBtn{
+  background:#d8a7b1;
+  color:white;
+}
+
+#yesBtn:hover{
+  transform:scale(1.1);
+}
+
+#noBtn{
+  background:#e4c1c9;
+  color:white;
+  position:absolute;
+}
+
+#giftBtn{
+  background:#c38eb4;
+  color:white;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(0.8); opacity:1;}
+  100%{transform:translateY(-250px) scale(1.6); opacity:0;}
+}
+
+/* Gift Popup */
+.gift-popup{
+  position:fixed;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  display:none;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.gift-popup img{
+  width:120px;
+  margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="image-slot">
+  <!-- 📸 ADD HER IMAGE HERE -->
+  <img src="Screenshot from 2026-02-25 00-19-58.png" alt="Her Photo">
+</div>
+
+<h1>Will You Stay With Me? 🤍</h1>
+
+<p>
+You make my ordinary days feel special.  
+And I just want to make you smile every day.
+</p>
+
+<button id="yesBtn">Yes 🤍</button>
+<button id="noBtn">No</button>
+<br>
+<button id="giftBtn">Special Gift 🎁</button>
+
+</div>
+
+<!-- Gift Popup -->
+<div class="gift-popup" id="giftPopup">
+  <!-- 🎁 You can also change this image -->
+  <img src="https://cdn-icons-png.flaticon.com/512/742/742751.png">
+  <h2>For You 🤍</h2>
+  <p>You are my favorite person in this world.</p>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const giftBtn = document.getElementById("giftBtn");
+const giftPopup = document.getElementById("giftPopup");
+
+/* Move NO button randomly but never disappear */
+noBtn.addEventListener("mouseover",()=>{
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* YES clicked → floating hearts */
+yesBtn.addEventListener("click",()=>{
+  for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="🤍";
+    heart.style.left = (window.innerWidth/2 + Math.random()*120 - 60) + "px";
+    heart.style.top = (window.innerHeight/2 + Math.random()*80) + "px";
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),4000);
+  }
+});
+
+/* Gift Button */
+giftBtn.addEventListener("click",()=>{
+  giftPopup.style.display="block";
+});
+</script>
+
+</body>
+</html>
